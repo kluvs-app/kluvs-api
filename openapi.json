@@ -4743,7 +4743,7 @@
           },
           "has_spoilers": {
             "type": "boolean",
-            "default": false
+            "description": "Optional; defaults to false when omitted."
           }
         }
       },
