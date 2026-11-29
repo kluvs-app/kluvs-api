@@ -11,6 +11,7 @@ Public API contract for the [Kluvs](https://kluvs.com) platform — a multi-serv
 | Path | Description |
 |------|-------------|
 | `openapi.json` | OpenAPI 3.0 specification (canonical source) |
+| `CONVENTIONS.md` | Design rules for new operations (detail reads, pagination, writes, naming) |
 | `docs/` | Scalar API Reference page for docs.kluvs.com. The `Deploy Docs` workflow publishes it together with the root `openapi.json`; no copy of the spec is committed here |
 | `redocly.yaml`, `.redocly.lint-ignore.yaml` | Lint rules, and the problems that already existed when linting was introduced |
 
