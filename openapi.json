@@ -1584,7 +1584,7 @@
       },
       "put": {
         "summary": "Edit a post",
-        "description": "Edits the caller's own written post and sets `edited_at`. Send at least one of `content` and `has_spoilers`. Only the author may edit; there is no time limit. Ready entries cannot be edited.\n",
+        "description": "Edits the caller's own written post and sets `edited_at`. Send at least one of `content` and `has_spoilers`. Only the author may edit, and must be a member of the post's club; there is no time limit. Ready entries cannot be edited.\n",
         "tags": [
           "BoardPost"
         ],
@@ -1616,7 +1616,7 @@
             "description": "No valid auth token"
           },
           "403": {
-            "description": "Bot callers not permitted, or the post is not the caller's"
+            "description": "Bot callers not permitted, caller is not a member of the post's club, or caller is not the post's author"
           },
           "404": {
             "description": "Post not found, or no member record for the authenticated user"
@@ -1626,7 +1626,7 @@
       },
       "delete": {
         "summary": "Delete a post",
-        "description": "Permanently removes a written post. Allowed for the post's author, and for owners and admins of the post's club. Ready entries cannot be deleted here, by anyone: their member clears them with `DELETE /discussion-ready`.\n",
+        "description": "Permanently removes a written post. Allowed for the post's author, and for owners and admins of the post's club. The caller must be a member of that club. Ready entries cannot be deleted here, by anyone: their member clears them with `DELETE /discussion-ready`.\n",
         "tags": [
           "BoardPost"
         ],
@@ -1651,7 +1651,7 @@
             "description": "No valid auth token"
           },
           "403": {
-            "description": "Bot callers not permitted, or the caller is neither the author nor an owner/admin of the post's club"
+            "description": "Bot callers not permitted, caller is not a member of the post's club, or caller is neither the author nor an owner/admin"
           },
           "404": {
             "description": "Post not found, or no member record for the authenticated user"
@@ -1708,7 +1708,7 @@
       },
       "delete": {
         "summary": "Clear the caller's Ready entry for a discussion",
-        "description": "Removes the caller's own Ready entry from the discussion's Board. A no-op (still 204) if the caller isn't ready. Only the member themselves can clear it.\n",
+        "description": "Removes the caller's own Ready entry from the discussion's Board. A no-op (still 204) if the caller isn't ready. Only the member themselves can clear it.\n\nRejected once the discussion's `scheduled_at` has passed.\n",
         "tags": [
           "DiscussionReady"
         ],
@@ -1733,10 +1733,13 @@
             "description": "No valid auth token"
           },
           "403": {
-            "description": "Bot callers not permitted"
+            "description": "Bot callers not permitted, or caller is not a member of the discussion's club"
           },
           "404": {
-            "description": "No member record for the authenticated user"
+            "description": "Discussion not found, or no member record for the authenticated user"
+          },
+          "409": {
+            "description": "The discussion's scheduled_at has passed"
           }
         },
         "operationId": "clearDiscussionReady"
