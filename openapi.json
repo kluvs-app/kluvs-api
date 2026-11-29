@@ -1033,7 +1033,7 @@
     "/discussion": {
       "get": {
         "summary": "Get a discussion with the caller's view of it",
-        "description": "Returns everything the Discussion screen shows above its tabs in one call: the discussion, its session's book, the club it belongs to, the caller's role in that club, the attendance roster, and the caller's own private note.\n\nThe Board is not included; load it with `GET /board-post`, in parallel.\n\n**Planned: not yet available.** The backend does not implement this operation yet.\n",
+        "description": "Returns everything the Discussion screen shows above its tabs in one call: the discussion, its session's book, the club it belongs to, the caller's role in that club, the attendance roster, and the caller's own private note.\n\nThe Board is not included; load it with `GET /board-post`, in parallel.\n",
         "tags": [
           "Discussion"
         ],
@@ -1481,7 +1481,7 @@
     "/board-post": {
       "get": {
         "summary": "List a discussion's Board",
-        "description": "Returns a page of the discussion's Board, newest first, with written posts and Ready entries mixed by `created_at`. Pass the previous response's `next_cursor` as `cursor` to get the next page; omit it to start from the newest entry (e.g. on refresh).\n\n**Planned: not yet available.** The backend does not implement this operation yet.\n",
+        "description": "Returns a page of the discussion's Board, newest first, with written posts and Ready entries mixed by `created_at`. Pass the previous response's `next_cursor` as `cursor` to get the next page; omit it to start from the newest entry (e.g. on refresh).\n",
         "tags": [
           "BoardPost"
         ],
@@ -1542,7 +1542,7 @@
       },
       "post": {
         "summary": "Write a post on a discussion's Board",
-        "description": "Creates a written post (`kind: post`) authored by the caller. Any member of the discussion's club may post, including after the discussion has taken place. Ready entries are created through `POST /discussion-ready`, not here.\n\n**Planned: not yet available.** The backend does not implement this operation yet.\n",
+        "description": "Creates a written post (`kind: post`) authored by the caller. Any member of the discussion's club may post, including after the discussion has taken place. Ready entries are created through `POST /discussion-ready`, not here.\n",
         "tags": [
           "BoardPost"
         ],
@@ -1584,7 +1584,7 @@
       },
       "put": {
         "summary": "Edit a post",
-        "description": "Edits the caller's own written post and sets `edited_at`. Send at least one of `content` and `has_spoilers`. Only the author may edit; there is no time limit. Ready entries cannot be edited.\n\n**Planned: not yet available.** The backend does not implement this operation yet.\n",
+        "description": "Edits the caller's own written post and sets `edited_at`. Send at least one of `content` and `has_spoilers`. Only the author may edit; there is no time limit. Ready entries cannot be edited.\n",
         "tags": [
           "BoardPost"
         ],
@@ -1626,7 +1626,7 @@
       },
       "delete": {
         "summary": "Delete a post",
-        "description": "Permanently removes a written post. Allowed for the post's author, and for owners and admins of the post's club. Ready entries cannot be deleted here, by anyone: their member clears them with `DELETE /discussion-ready`.\n\n**Planned: not yet available.** The backend does not implement this operation yet.\n",
+        "description": "Permanently removes a written post. Allowed for the post's author, and for owners and admins of the post's club. Ready entries cannot be deleted here, by anyone: their member clears them with `DELETE /discussion-ready`.\n",
         "tags": [
           "BoardPost"
         ],
@@ -1663,7 +1663,7 @@
     "/discussion-ready": {
       "post": {
         "summary": "Mark the caller as ready for a discussion",
-        "description": "Adds the caller's Ready entry (`kind: ready`) to the discussion's Board. Idempotent: if the caller is already ready, returns the existing entry unchanged. Each member has at most one Ready entry per discussion, and only the member themselves can set it.\n\nRejected once the discussion's `scheduled_at` has passed.\n\n**Planned: not yet available.** The backend does not implement this operation yet.\n",
+        "description": "Adds the caller's Ready entry (`kind: ready`) to the discussion's Board. Idempotent: if the caller is already ready, returns the existing entry unchanged. Each member has at most one Ready entry per discussion, and only the member themselves can set it.\n\nRejected once the discussion's `scheduled_at` has passed.\n",
         "tags": [
           "DiscussionReady"
         ],
@@ -1708,7 +1708,7 @@
       },
       "delete": {
         "summary": "Clear the caller's Ready entry for a discussion",
-        "description": "Removes the caller's own Ready entry from the discussion's Board. A no-op (still 204) if the caller isn't ready. Only the member themselves can clear it.\n\n**Planned: not yet available.** The backend does not implement this operation yet.\n",
+        "description": "Removes the caller's own Ready entry from the discussion's Board. A no-op (still 204) if the caller isn't ready. Only the member themselves can clear it.\n",
         "tags": [
           "DiscussionReady"
         ],
