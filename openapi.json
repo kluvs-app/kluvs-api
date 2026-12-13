@@ -2,7 +2,7 @@
   "openapi": "3.0.0",
   "info": {
     "title": "Kluvs API",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "description": "Supabase Edge Functions API for managing book clubs."
   },
   "servers": [
@@ -262,7 +262,7 @@
       },
       "post": {
         "summary": "Create New Member",
-        "description": "Creates a new member and links them to specific clubs.",
+        "description": "Creates a new member and links them to specific clubs. A user caller must list at least one club, be an owner or admin of every listed club, and may not send `id` or `discord_id`; `avatar_path` is ignored. The bot has none of these limits.",
         "tags": [
           "Member"
         ],
@@ -290,6 +290,9 @@
           "400": {
             "description": "Missing name, invalid clubs array, or handle does not match `^[a-z0-9]+(-[a-z0-9]+)*$` (2-30 chars).\n"
           },
+          "403": {
+            "description": "User caller listed no clubs, is not an owner or admin of every listed club, or sent `id` or `discord_id`."
+          },
           "404": {
             "description": "One or more provided Club IDs do not exist"
           },
@@ -301,7 +304,7 @@
       },
       "put": {
         "summary": "Update Member",
-        "description": "Update member details. Can update basic fields, add/remove club associations, update per-club roles (including transferring ownership — see `MemberAssignableRole`), add a member to a specific club via the `add_to_club` action, or remove a member from a specific club via the `remove_from_club` action. The `add_to_club` action is mutually exclusive with the other update paths — when present, only the club-add logic runs. It requires the caller to be an admin or owner of the target club. The `remove_from_club` action cannot be combined with any other field. It requires the caller to be an admin or owner of the target club; removing an admin requires the owner, and the club owner can never be removed. Only the target's membership in that one club is deleted.\n",
+        "description": "Update member details. Can update basic fields, add/remove club associations, update per-club roles (including transferring ownership — see `MemberAssignableRole`), add a member to a specific club via the `add_to_club` action, or remove a member from a specific club via the `remove_from_club` action. The `add_to_club` action is mutually exclusive with the other update paths — when present, only the club-add logic runs. It requires the caller to be an admin or owner of the target club. The `remove_from_club` action cannot be combined with any other field. It requires the caller to be an admin or owner of the target club; removing an admin requires the owner, and the club owner can never be removed. Only the target's membership in that one club is deleted.\nA user caller can only remove memberships through `clubs` and can only clear `discord_id`. A rejected request changes nothing.\n",
         "tags": [
           "Member"
         ],
@@ -343,7 +346,7 @@
             "description": "Missing or invalid Authorization header (add_to_club and remove_from_club only)"
           },
           "403": {
-            "description": "Caller is not an admin or owner of the target club (add_to_club and remove_from_club), is an admin trying to remove another admin (remove_from_club), or is not the current owner of a club referenced in a club_roles ownership transfer.\n"
+            "description": "Caller does not own the member record, tried to add a club through `clubs` or to set `discord_id`, is not an admin or owner of the target club (add_to_club, remove_from_club and club_roles), is an admin trying to remove another admin (remove_from_club), or is not the current owner of a club referenced in a club_roles ownership transfer.\n"
           },
           "404": {
             "description": "Member not found (target member for the update, or for add_to_club), or the club referenced by add_to_club or remove_from_club does not exist, or the target of remove_from_club is not in that club.\n"
@@ -471,6 +474,9 @@
           "400": {
             "description": "Missing required fields"
           },
+          "403": {
+            "description": "Caller is a user. Only the Discord bot may write server records."
+          },
           "500": {
             "description": "Internal server error"
           }
@@ -506,6 +512,9 @@
           },
           "400": {
             "description": "Missing ID or no fields to update"
+          },
+          "403": {
+            "description": "Caller is a user. Only the Discord bot may write server records."
           },
           "404": {
             "description": "Server not found"
@@ -549,6 +558,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "description": "Caller is a user. Only the Discord bot may write server records."
           },
           "404": {
             "description": "Server not found"
@@ -3825,14 +3837,14 @@
           "discord_id": {
             "type": "string",
             "nullable": true,
-            "description": "Discord user snowflake ID. Pass null to clear it."
+            "description": "Discord user snowflake ID. Pass null to clear it. A user caller can only pass null."
           },
           "platform_metadata": {
             "$ref": "#/components/schemas/JsonObject"
           },
           "clubs": {
             "type": "array",
-            "description": "Full list of Club IDs this member should belong to. Diffed against existing to add/remove.",
+            "description": "Full list of Club IDs this member should belong to. Diffed against existing to add/remove. A user caller can only remove clubs this way.",
             "items": {
               "type": "string"
             }
