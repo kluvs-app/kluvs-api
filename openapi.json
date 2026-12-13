@@ -2,7 +2,7 @@
   "openapi": "3.0.0",
   "info": {
     "title": "Kluvs API",
-    "version": "1.7.0",
+    "version": "1.7.1",
     "description": "Supabase Edge Functions API for managing book clubs."
   },
   "servers": [
@@ -19,7 +19,7 @@
     "/club": {
       "get": {
         "summary": "Retrieve Club Details",
-        "description": "Get a club by ID, or find a club by Discord channel ID + Server ID.",
+        "description": "Get a club by ID, or find a club by Discord channel ID + Server ID. A user caller must be a member of the club, and `invite_token` is `null` unless they are its owner or an admin. The bot can read any club.",
         "tags": [
           "Club"
         ],
@@ -63,8 +63,11 @@
           "400": {
             "description": "Missing required parameters"
           },
+          "401": {
+            "description": "Missing or invalid auth token"
+          },
           "404": {
-            "description": "Club not found"
+            "description": "Server or club not found, or the caller is not a member of the club"
           }
         },
         "operationId": "getClub"
@@ -186,7 +189,7 @@
     "/member": {
       "get": {
         "summary": "Retrieve Member Details",
-        "description": "Get member details by internal integer ID, linked Auth User ID (UUID), or Discord ID. Alternatively, use the `search` parameter to find members by name or handle — useful for invite flows. The `search` and lookup parameters (`id`, `user_id`, `discord_id`) are mutually exclusive; `search` takes priority when present.\n",
+        "description": "Get member details by internal integer ID, linked Auth User ID (UUID), or Discord ID. Alternatively, use the `search` parameter to find members by name or handle — useful for invite flows. The `search` and lookup parameters (`id`, `user_id`, `discord_id`) are mutually exclusive; `search` takes priority when present.\nA user caller can look up only their own profile; the bot can look up any. Search is open to every caller.\n",
         "tags": [
           "Member"
         ],
@@ -254,8 +257,11 @@
           "400": {
             "description": "Missing both id and user_id"
           },
+          "401": {
+            "description": "Missing or invalid auth token"
+          },
           "404": {
-            "description": "Member not found"
+            "description": "Member not found, or a user caller looked up someone other than themselves"
           }
         },
         "operationId": "getMember"
@@ -406,7 +412,7 @@
     "/server": {
       "get": {
         "summary": "Retrieve servers",
-        "description": "Fetches all servers (with their clubs) OR a specific server if 'id' is provided.",
+        "description": "Fetches all servers (with their clubs) OR a specific server if 'id' is provided. Bot only.",
         "tags": [
           "Server"
         ],
@@ -437,6 +443,12 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Missing or invalid auth token"
+          },
+          "403": {
+            "description": "Caller is a user. Only the Discord bot may read server records."
           },
           "404": {
             "description": "Server not found"
@@ -608,7 +620,7 @@
       },
       "get": {
         "summary": "Retrieve the reading log or a single session",
-        "description": "Two modes, selected by query parameter (exactly one must be provided). With `reading_log=true`, returns all sessions the authenticated member is actively reading (`is_reading=true`), grouped by status (`active` / `finished`), across all their clubs — requires a valid user JWT; bot callers receive 403. With `id`, returns that session's full data (club, book, discussions, members).\n",
+        "description": "Two modes, selected by query parameter (exactly one must be provided). With `reading_log=true`, returns all sessions the authenticated member is actively reading (`is_reading=true`), grouped by status (`active` / `finished`), across all their clubs — requires a valid user JWT; bot callers receive 403. With `id`, returns that session's full data (club, book, discussions, members); a user caller must be a member of the session's club.\n",
         "tags": [
           "Session"
         ],
@@ -661,7 +673,7 @@
             "description": "Bot callers not permitted (reading-log mode only)"
           },
           "404": {
-            "description": "Session not found, or no member record for the authenticated user"
+            "description": "Session not found or the caller is not a member of its club (`id` mode), or no member record for the authenticated user (reading-log mode)"
           }
         },
         "operationId": "getSessions"
@@ -2483,7 +2495,7 @@
             "type": "string",
             "format": "uuid",
             "nullable": true,
-            "description": "Active invite token UUID (present when join_policy is INVITE_LINK, null otherwise)."
+            "description": "Active invite token UUID (present when join_policy is INVITE_LINK, null otherwise). On `GET /club`, also null for a user caller who is not an owner or admin of the club."
           },
           "shame_list": {
             "type": "array",
