@@ -19,7 +19,7 @@ Public API contract for the [Kluvs](https://kluvs.com) platform — a multi-serv
 
 `openapi.json` here is the API contract, and it is written by hand. Every change to the API starts as a PR in this repo:
 
-1. **Open a spec PR** editing `openapi.json`. Bump `info.version`: minor for additions, major for breaking changes, patch for documentation-only fixes.
+1. **Open a spec PR** editing `openapi.json`. Bump `info.version`: minor for any contract change, breaking or not; patch for documentation-only fixes. A major bump is only for a deliberate, planned new generation of the API.
 2. **CI checks it**: Redocly lints it (`deno task validate`), and oasdiff reports any breaking changes (see below).
 3. **Merge it.** `notify-consumers.yml` tells every consumer (kluvs-backend, kluvs-frontend, kluvs-mobile), and each one gets a regen PR with its generated types; their CI runs on it.
 4. **Implement** in the backend and the clients in parallel. The backend reports operations it doesn't implement yet as pending.
