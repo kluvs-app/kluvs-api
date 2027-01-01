@@ -2,7 +2,7 @@
   "openapi": "3.0.0",
   "info": {
     "title": "Kluvs API",
-    "version": "1.14.0",
+    "version": "1.15.0",
     "description": "Supabase Edge Functions API for managing book clubs."
   },
   "servers": [
@@ -1144,17 +1144,6 @@
           },
           "404": {
             "description": "Book not found"
-          },
-          "429": {
-            "description": "Too many book requests from this user. Only requests that reach Hardcover or Google Books count; the bot has no limit",
-            "headers": {
-              "Retry-After": {
-                "description": "Seconds to wait before retrying",
-                "schema": {
-                  "type": "integer"
-                }
-              }
-            }
           },
           "500": {
             "description": "Internal server error"
