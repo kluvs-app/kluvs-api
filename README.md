@@ -21,7 +21,7 @@ Public API contract for the [Kluvs](https://kluvs.com) platform — a multi-serv
 
 1. **Open a spec PR** editing `openapi.json`. Bump `info.version`: minor for any contract change, breaking or not; patch for documentation-only fixes. A major bump is only for a deliberate, planned new generation of the API.
 2. **CI checks it**: Redocly lints it (`deno task validate`), and oasdiff reports any breaking changes (see below).
-3. **Merge it.** `notify-consumers.yml` tells every consumer (kluvs-backend, kluvs-frontend, kluvs-mobile), and each one gets a regen PR with its generated types; their CI runs on it.
+3. **Merge it.** `notify-consumers.yml` tells every consumer (kluvs-backend, kluvs-frontend, kluvs-mobile, kluvs-bot), and each one gets a regen PR with its generated types; their CI runs on it.
 4. **Implement** in the backend and the clients in parallel. The backend reports operations it doesn't implement yet as pending.
 5. **Release the backend first.** A client release must not depend on an operation the backend hasn't released.
 
