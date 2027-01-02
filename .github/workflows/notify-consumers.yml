@@ -13,6 +13,7 @@
 #   - kluvs-mobile
 #   - kluvs-frontend
 #   - kluvs-backend
+#   - kluvs-bot
 #
 # Secrets required (org secrets, available to public repos):
 #   SPEC_BOT_CLIENT_ID, SPEC_BOT_PRIVATE_KEY — the kluvs-spec-bot GitHub App. The job mints a
@@ -45,7 +46,7 @@ jobs:
           client-id: ${{ secrets.SPEC_BOT_CLIENT_ID }}
           private-key: ${{ secrets.SPEC_BOT_PRIVATE_KEY }}
           owner: kluvs-app
-          repositories: kluvs-mobile,kluvs-frontend,kluvs-backend
+          repositories: kluvs-mobile,kluvs-frontend,kluvs-backend,kluvs-bot
           permission-contents: write
 
       - name: Dispatch to consumers
@@ -59,6 +60,7 @@ jobs:
             kluvs-mobile \
             kluvs-frontend \
             kluvs-backend \
+            kluvs-bot \
           ; do
             echo "Dispatching to ${OWNER}/${REPO}..."
             curl -fSs -X POST \
@@ -82,3 +84,4 @@ jobs:
           echo "- kluvs-mobile" >> $GITHUB_STEP_SUMMARY
           echo "- kluvs-frontend" >> $GITHUB_STEP_SUMMARY
           echo "- kluvs-backend" >> $GITHUB_STEP_SUMMARY
+          echo "- kluvs-bot" >> $GITHUB_STEP_SUMMARY
